@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <link href="images/86a5020ed_IMG_3581.jpeg" rel="icon" type="image/svg+xml">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <link href="/manifest.json" rel="manifest">
+  <title>
+   Wiki Race
+  </title>
+  <script crossorigin="" src="js/index-Bbjev8R5.js" type="module">
+  </script>
+  <link crossorigin="" href="css/index-D_kB4KEx.css" rel="stylesheet">
+  <script type="module">
+   if (window.self === window.top) {
+    let lastPath = "";
+    function getPageNameFromPath(path) {
+      const segments = path.split("/").filter(Boolean);
+      // Gibt 'home' zurück, wenn der Pfad leer ist, sonst das erste Segment
+      return segments[0] || "home";
+    }
+    
+    function trackPageView() {
+      const path = window.location.pathname;
+      if (path === lastPath) return;
+      lastPath = path;
+      const pageName = getPageNameFromPath(path);
+      const appId = "69f5077872bdbd351ef583ea";
+      
+      if (!appId) return;
+
+      // FIX: Wir nutzen einen absoluten Pfad oder stellen sicher, dass Fehler ignoriert werden
+      // Damit der Screen nicht weiß bleibt, wenn das Backend nicht antwortet
+      fetch(`/app-logs/${appId}/log-user-in-app/${pageName}`, {
+        method: "POST",
+        mode: "cors", // Erlaubt Cross-Origin, falls nötig
+        headers: {
+          "Content-Type": "application/json"
+        }
+      }).catch((err) => {
+        console.warn("Backend-Log fehlgeschlagen, lade Seite trotzdem...", err);
+      });
+    }
+
+    // Überwachung von URL-Änderungen innerhalb der App
+    const originalPushState = history.pushState.bind(history);
+    history.pushState = (...args) => {
+      originalPushState(...args);
+      trackPageView();
+    };
+    
+    window.addEventListener("popstate", trackPageView);
+    // Erster Aufruf beim Laden
+    trackPageView();
+   }
+  </script>
+  <meta content="An engaging, competitive trivia platform designed to test and expand your knowledge through fast-paced, real-time challenges." name="description">
+  <meta content="Wiki Race" property="og:title">
+  <meta content="An engaging, competitive trivia platform designed to test and expand your knowledge through fast-paced, real-time challenges." property="og:description">
+  <meta content="images/86a5020ed_IMG_3581_1.jpeg" property="og:image">
+  <meta content="https://wiki-race.base44.app" property="og:url">
+  <meta content="website" property="og:type">
+  <meta content="Wiki Race" property="og:site_name">
+  <meta content="Wiki Race" name="twitter:title">
+  <meta content="An engaging, competitive trivia platform designed to test and expand your knowledge through fast-paced, real-time challenges." name="twitter:description">
+  <meta content="https://media.base44.com/images/public/69f5077872bdbd351ef583ea/86a5020ed_IMG_3581.jpeg/v1/fill/w_1200,h_630/86a5020ed_IMG_3581.jpeg" name="twitter:image">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="https://wiki-race.base44.app" name="twitter:url">
+  <meta content="yes" name="mobile-web-app-capable">
+  <meta content="black" name="apple-mobile-web-app-status-bar-style">
+  <meta content="Wiki Race" name="apple-mobile-web-app-title">
+  <link href="https://wiki-race.base44.app" rel="canonical">
+  <script data-seo-source="builder" type="application/ld+json">
+   {"name": "Wiki Race", "@context": "https://schema.org", "@type": "WebSite", "url": "https://wiki-race.base44.app"}
+  </script>
+  <script data-seo-source="builder" type="application/ld+json">
+   {"name": "Wiki Race", "logo": "https://media.base44.com/images/public/69f501aa43c67a9014e18d66/081525e04_logo.png", "@context": "https://schema.org", "@type": "Organization", "url": "https://wiki-race.base44.app"}
+  </script>
+  <script data-seo-source="builder" type="application/ld+json">
+   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"name": "Home", "item": "https://wiki-race.base44.app", "position": "1", "@type": "ListItem"}]}
+  </script>
+ </head>
+ <body>
+  <div id="root">
+   <div data-seo-source="builder" id="seo-snapshot" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+    <h1>
+     Wiki Race
+    </h1>
+    <p>
+     An engaging, competitive trivia platform designed to test and expand your knowledge through fast-paced, real-time challenges.
+    </p>
+    <section aria-label="Data">
+     <h2>
+      Data types
+     </h2>
+     <ul>
+      <li>
+       GameScore
+      </li>
+      <li>
+       Player
+      </li>
+      <li>
+       Lobby
+      </li>
+     </ul>
+    </section>
+   </div>
+  </div>
+ 
+
+</body></html>
